@@ -46,7 +46,7 @@
 \newtheorem{exercisecounter}{} % 演習問題は通し番号. [section] や [chapter] を末尾に付ければ節ごと・章ごと.
 
 % 自作スタイルファイル読み込み
-\usepackage{mytheoremcolor} % カラフルな定理環境. 「C:\w32tex\share\texmf-local\tex\(好きなファイル名)」に置いたmytheoremcolor.styを読み込む
+\usepackage[soft]{mytheoremcolor} % soft: フラットデザイン, オプションなし: 従来のデザイン. カラフルな定理環境. 「C:\w32tex\share\texmf-local\tex\(好きなファイル名)」に置いたmytheoremcolor.styを読み込む
 \usepackage{myprogram} % ハイライト付きソースコード. 「C:\w32tex\share\texmf-local\tex\(好きなファイル名)」に置いたmyprogram.styを読み込む
 
 % --------------------------------------------------------------------------
@@ -87,6 +87,25 @@
 	\setcounter{footnote}{0}%
 }
 \makeatother
+
+% soft オプションでは, 表紙を独立させずタイトルと目次を本文に続ける.
+\ifmycolorsoft
+	\makeatletter
+	\renewcommand{\maketitle}{%
+		\thispagestyle{plain}%
+		\par\noindent{\Huge\rmfamily\mdseries\color{NoteInk}\@title\par}%
+		\vspace{3mm}%
+		\noindent{\normalsize\rmfamily\@author\par}%
+		\vspace{1mm}%
+		\noindent{\small\rmfamily\@date\par}%
+		\vspace{4mm}%
+		\noindent\textcolor{NoteRule}{\rule{\linewidth}{0.65pt}}\par
+		\begin{contentsbox}
+			\@starttoc{toc}
+		\end{contentsbox}
+	}
+	\makeatother
+\fi
 
 % --------------------------------------------------------------------------
 \begin{document}
