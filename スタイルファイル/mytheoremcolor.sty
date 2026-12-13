@@ -295,36 +295,31 @@
 	before skip=4mm,after skip=5mm
 }
 
-% タイトルと著者欄. 一行のときは指定の高さ, 折り返すときは内容に合わせて伸ばす.
+% タイトルと著者欄を一つの帯に収め, 長いタイトルに合わせて高さを伸ばす.
 \newsavebox{\mycolortitlebox}
-\newcommand{\mycolortitlerow}[3]{%
-	\sbox{\mycolortitlebox}{%
-		\begin{minipage}{\dimexpr\linewidth-12mm\relax}
-			#3\par
-		\end{minipage}}%
-	\@tempdima=\dimexpr\ht\mycolortitlebox+\dp\mycolortitlebox+5mm\relax
-	\ifdim\@tempdima<#2\relax \@tempdima=#2\relax\fi
-	\setbox\mycolortitlebox=\vbox to \@tempdima{\vfil\hbox{\usebox{\mycolortitlebox}}\vfil}%
-	\noindent\colorbox{#1}{\hspace{6mm}\usebox{\mycolortitlebox}\hspace{6mm}}\par}
 \renewcommand{\maketitle}{%
 	\thispagestyle{plain}%
 	\par\begingroup
 		\setlength{\fboxsep}{0pt}%
-		\mycolortitlerow{NoteSection}{21mm}{%
-			\centering\fontsize{27pt}{36pt}\selectfont\gtfamily\sffamily\bfseries
-			% 折り返すときは各行の長さを揃えやすくする.
-			\leftskip=0pt plus .25\linewidth\rightskip=\leftskip\relax
-			\color{white}\@title}%
-		\nointerlineskip
-		\mycolortitlerow{NoteBlue!8!white}{11mm}{%
-			\raggedleft\normalsize\rmfamily
-			{\color{NoteInk}\@author}%
-			\ifx\@date\@empty\else
-				\ifx\@author\@empty\else
-					\hspace{1em}{\color{NoteRule}\rule[-.18em]{.75pt}{1em}}\hspace{1em}%
-				\fi
-				{\small\color{NoteSection}\@date}%
-			\fi}%
+		\sbox{\mycolortitlebox}{%
+			\begin{minipage}{\dimexpr\linewidth-12mm\relax}
+				{\centering\fontsize{27pt}{36pt}\selectfont\gtfamily\sffamily\bfseries
+					\leftskip=0pt plus .25\linewidth\rightskip=\leftskip\relax
+					\color{NoteSection}\@title\par}%
+				\vspace{3mm}%
+				\raggedleft\normalsize\rmfamily
+				{\color{NoteInk}\@author}%
+				\ifx\@date\@empty\else
+					\ifx\@author\@empty\else
+						\hspace{1em}{\color{NoteRule}\rule[-.18em]{.75pt}{1em}}\hspace{1em}%
+					\fi
+					{\small\color{NoteSection}\@date}%
+				\fi\par
+			\end{minipage}}%
+		\@tempdima=\dimexpr\ht\mycolortitlebox+\dp\mycolortitlebox+8mm\relax
+		\ifdim\@tempdima<32mm\relax \@tempdima=32mm\relax\fi
+		\setbox\mycolortitlebox=\vbox to \@tempdima{\vfil\hbox{\usebox{\mycolortitlebox}}\vfil}%
+		\noindent\colorbox{NoteBlue!8!white}{\hspace{6mm}\usebox{\mycolortitlebox}\hspace{6mm}}\par
 	\endgroup
 	\vspace{8mm}%
 	\begin{contentsbox}

@@ -84,7 +84,7 @@
 
 定理環境は淡い背景と左側のアクセントラインで種類を区別します。定理環境のみを使う場合は `\usepackage{mytheoremcolor}` と書きます。 番号付きの節見出しは細い枠で囲み、節番号の背景だけを淡い青にしています。
 
-カラフルな記事では `\usepackage{mytheoremcolor}` を読み込み、`\maketitle` で濃紺の帯の中央にタイトルを白字で、下の淡い青の帯に著者名と日付を右揃えで表示し、その下に目次を出力します。`\tableofcontents` を別に書く必要はありません。既存の `articletitle` や `soft` の指定もそのまま使えます。
+カラフルな記事では `\usepackage{mytheoremcolor}` を読み込み、`\maketitle` で淡い青の帯にタイトルを濃紺で中央揃え、著者名と日付を右揃えで表示し、その下に目次を出力します。`\tableofcontents` を別に書く必要はありません。既存の `articletitle` や `soft` の指定もそのまま使えます。
 
 ### LuaLaTeXを使ってください
 
