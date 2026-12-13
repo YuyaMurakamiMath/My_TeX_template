@@ -79,8 +79,8 @@
 }
 
 \zcRefTypeSetup{appendix}{
-	Name-sg = 補遺, name-sg = 補遺,
-	Name-pl = 補遺, name-pl = 補遺,
+	Name-sg = 付録, name-sg = 付録,
+	Name-pl = 付録, name-pl = 付録,
 }
 
 % enumerate の item 参照. \zcref{item:...} で名前なしにする
@@ -97,6 +97,10 @@
 	Name-pl = , name-pl = ,
 }
 \zcRefTypeSetup{enumiiii}{
+	Name-sg = , name-sg = ,
+	Name-pl = , name-pl = ,
+}
+\zcRefTypeSetup{item}{
 	Name-sg = , name-sg = ,
 	Name-pl = , name-pl = ,
 }
@@ -128,6 +132,8 @@
 
 \newtheorem{exc}[exercisecounter]{問題}
 \newtheorem*{exc*}{問題}
+\newtheorem{adv}[exercisecounter]{発展問題}
+\newtheorem*{adv*}{発展問題}
 
 % --- 各 theorem env に対応する参照タイプ名を定義（\zcRefTypeSetup）
 % （同一カウンタ共有でも env ごとに呼び分けるため、type名は env名で切る） :contentReference[oaicite:10]{index=10}
@@ -146,43 +152,48 @@
 \zcRefTypeSetup{obs}{ Name-sg=観察, name-sg=観察, Name-pl=観察, name-pl=観察 }
 \zcRefTypeSetup{notn}{Name-sg=記法, name-sg=記法, Name-pl=記法, name-pl=記法 }
 \zcRefTypeSetup{exc}{ Name-sg=問題, name-sg=問題, Name-pl=問題, name-pl=問題 }
+\zcRefTypeSetup{adv}{
+	Name-sg=発展問題, name-sg=発展問題,
+	Name-pl=発展問題, name-pl=発展問題
+}
 
 % --- ここが肝：theoremcounter共有でも、labelのreftypeを環境ごとに切り替える
-% \zcsetup はローカルなので、環境を group で包むのが安全 :contentReference[oaicite:11]{index=11}
+% 参照設定のグループは、定理の開始前から終了処理の後までを囲む。
 \usepackage{etoolbox}
 \newcommand*\ZC@theorem@reftype[1]{\begingroup\zcsetup{reftype=#1}}
 \newcommand*\ZC@theorem@endreftype{\endgroup}
 
-\AtBeginEnvironment{dfn}{\ZC@theorem@reftype{dfn}}
-\AtEndEnvironment  {dfn}{\ZC@theorem@endreftype}
-\AtBeginEnvironment{thm}{\ZC@theorem@reftype{thm}}
-\AtEndEnvironment  {thm}{\ZC@theorem@endreftype}
-\AtBeginEnvironment{lem}{\ZC@theorem@reftype{lem}}
-\AtEndEnvironment  {lem}{\ZC@theorem@endreftype}
-\AtBeginEnvironment{prop}{\ZC@theorem@reftype{prop}}
-\AtEndEnvironment  {prop}{\ZC@theorem@endreftype}
-\AtBeginEnvironment{cor}{\ZC@theorem@reftype{cor}}
-\AtEndEnvironment  {cor}{\ZC@theorem@endreftype}
-\AtBeginEnvironment{rem}{\ZC@theorem@reftype{rem}}
-\AtEndEnvironment  {rem}{\ZC@theorem@endreftype}
-\AtBeginEnvironment{ex}{\ZC@theorem@reftype{ex}}
-\AtEndEnvironment  {ex}{\ZC@theorem@endreftype}
-\AtBeginEnvironment{conj}{\ZC@theorem@reftype{conj}}
-\AtEndEnvironment  {conj}{\ZC@theorem@endreftype}
-\AtBeginEnvironment{que}{\ZC@theorem@reftype{que}}
-\AtEndEnvironment  {que}{\ZC@theorem@endreftype}
-\AtBeginEnvironment{prob}{\ZC@theorem@reftype{prob}}
-\AtEndEnvironment  {prob}{\ZC@theorem@endreftype}
-\AtBeginEnvironment{clm}{\ZC@theorem@reftype{clm}}
-\AtEndEnvironment  {clm}{\ZC@theorem@endreftype}
-\AtBeginEnvironment{assump}{\ZC@theorem@reftype{assump}}
-\AtEndEnvironment  {assump}{\ZC@theorem@endreftype}
-\AtBeginEnvironment{obs}{\ZC@theorem@reftype{obs}}
-\AtEndEnvironment  {obs}{\ZC@theorem@endreftype}
-\AtBeginEnvironment{notn}{\ZC@theorem@reftype{notn}}
-\AtEndEnvironment  {notn}{\ZC@theorem@endreftype}
-\AtBeginEnvironment{exc}{\ZC@theorem@reftype{exc}}
-\AtEndEnvironment  {exc}{\ZC@theorem@endreftype}
+\BeforeBeginEnvironment{dfn}{\ZC@theorem@reftype{dfn}}
+\AfterEndEnvironment  {dfn}{\ZC@theorem@endreftype}
+\BeforeBeginEnvironment{thm}{\ZC@theorem@reftype{thm}}
+\AfterEndEnvironment  {thm}{\ZC@theorem@endreftype}
+\BeforeBeginEnvironment{lem}{\ZC@theorem@reftype{lem}}
+\AfterEndEnvironment  {lem}{\ZC@theorem@endreftype}
+\BeforeBeginEnvironment{prop}{\ZC@theorem@reftype{prop}}
+\AfterEndEnvironment  {prop}{\ZC@theorem@endreftype}
+\BeforeBeginEnvironment{cor}{\ZC@theorem@reftype{cor}}
+\AfterEndEnvironment  {cor}{\ZC@theorem@endreftype}
+\BeforeBeginEnvironment{rem}{\ZC@theorem@reftype{rem}}
+\AfterEndEnvironment  {rem}{\ZC@theorem@endreftype}
+\BeforeBeginEnvironment{ex}{\ZC@theorem@reftype{ex}}
+\AfterEndEnvironment  {ex}{\ZC@theorem@endreftype}
+\BeforeBeginEnvironment{conj}{\ZC@theorem@reftype{conj}}
+\AfterEndEnvironment  {conj}{\ZC@theorem@endreftype}
+\BeforeBeginEnvironment{que}{\ZC@theorem@reftype{que}}
+\AfterEndEnvironment  {que}{\ZC@theorem@endreftype}
+\BeforeBeginEnvironment{prob}{\ZC@theorem@reftype{prob}}
+\AfterEndEnvironment  {prob}{\ZC@theorem@endreftype}
+\BeforeBeginEnvironment{clm}{\ZC@theorem@reftype{clm}}
+\AfterEndEnvironment  {clm}{\ZC@theorem@endreftype}
+\BeforeBeginEnvironment{assump}{\ZC@theorem@reftype{assump}}
+\AfterEndEnvironment  {assump}{\ZC@theorem@endreftype}
+\BeforeBeginEnvironment{obs}{\ZC@theorem@reftype{obs}}
+\AfterEndEnvironment  {obs}{\ZC@theorem@endreftype}
+\BeforeBeginEnvironment{notn}{\ZC@theorem@reftype{notn}}
+\AfterEndEnvironment  {notn}{\ZC@theorem@endreftype}
+\BeforeBeginEnvironment{exc}{\ZC@theorem@reftype{exc}}
+\AfterEndEnvironment  {exc}{\ZC@theorem@endreftype}
+\AtBeginEnvironment{adv}{\zcsetup{countertype={exercisecounter=adv}}}
 
 % --------------------------------------------------------------------------
 %	証明
@@ -190,4 +201,7 @@
 
 \renewcommand{\proofname}{\bf 証明}
 
+\newenvironment{sol}[1][解答]
+{\begin{proof}[#1]}
+	{\end{proof}}
 % --------------------------------------------------------------------------
