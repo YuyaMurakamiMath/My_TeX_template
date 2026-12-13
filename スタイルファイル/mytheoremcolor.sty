@@ -311,15 +311,16 @@
 				{\color{NoteInk}\@author}%
 				\ifx\@date\@empty\else
 					\ifx\@author\@empty\else
-						\hspace{1em}{\color{NoteRule}\rule[-.18em]{.75pt}{1em}}\hspace{1em}%
+						\hspace{1em}{\color{NoteSection!35!white}\rule[-.18em]{.75pt}{1em}}\hspace{1em}%
 					\fi
 					{\small\color{NoteSection}\@date}%
 				\fi\par
 			\end{minipage}}%
-		\@tempdima=\dimexpr\ht\mycolortitlebox+\dp\mycolortitlebox+8mm\relax
-		\ifdim\@tempdima<32mm\relax \@tempdima=32mm\relax\fi
-		\setbox\mycolortitlebox=\vbox to \@tempdima{\vfil\hbox{\usebox{\mycolortitlebox}}\vfil}%
-		\noindent\colorbox{NoteBlue!8!white}{\hspace{6mm}\usebox{\mycolortitlebox}\hspace{6mm}}\par
+		% 上余白は従来の高さ32mmに中央配置したときと同じにし, 下余白は4mmに固定する.
+		\@tempdima=\dimexpr(32mm-\ht\mycolortitlebox-\dp\mycolortitlebox)/2\relax
+		\ifdim\@tempdima<4mm\relax \@tempdima=4mm\relax\fi
+		\setbox\mycolortitlebox=\vbox{\kern\@tempdima\hbox{\usebox{\mycolortitlebox}}\kern4mm}%
+		\noindent\colorbox{NoteSectionBackground}{\hspace{6mm}\usebox{\mycolortitlebox}\hspace{6mm}}\par
 	\endgroup
 	\vspace{8mm}%
 	\begin{contentsbox}
