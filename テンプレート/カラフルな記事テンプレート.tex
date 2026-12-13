@@ -1,111 +1,15 @@
-\documentclass[11pt,a4paper,oneside,lualatex]{ltjsarticle} % LuaLaTeXの場合
-%\documentclass[11pt,a4paper,oneside,titlepage,lualatex]{ltjsreport} % 表紙付き, 章から始まる形式
+\documentclass[11pt,a4paper,oneside,lualatex]{ltjsarticle}
+\usepackage[marginparwidth=0pt,margin=25truemm]{geometry}
+\usepackage{mypackage,mycommand}
+\usepackage[luatex,pdfencoding=auto,hypertexnames=false]{hyperref}
 
-%SumatraPDFの逆順検索でエラーが出た時は以下のコマンドラインをSumatraPDFの設定→オプションで入力する
-%"C:\Program Files (x86)\TeXstudio\texstudio.exe" "%f" -line %l
+% 番号付け
+\numberwithin{equation}{section}
+\newtheorem{theoremcounter}{}[section]
+\newtheorem{exercisecounter}{}
 
-\usepackage{luatexja} % ltjclasses, ltjsclasses を使うときはこの行不要
-\usepackage[marginparwidth=0pt,margin=25truemm]{geometry} % 余白の設定
-% スマホやタブレットでも読みやすいB5サイズの文書を書くときは, 1行目の\documentclassのオプションで「a4paper」を「b5paper」にして, 余白設定はmargin=10truemmにすると自分好み
-
-% --------------------------------------------------------------------------
-%		パッケージとコマンド
-% --------------------------------------------------------------------------
-
-\usepackage{mypackage} % よく使うパッケージ. 「C:\w32tex\share\texmf-local\tex\(好きなファイル名)」に置いたmypackage.styを読み込む
-\usepackage{mycommand} % 自分で定義したコマンド. 「C:\w32tex\share\texmf-local\tex\(好きなファイル名)」に置いたmycommand.styを読み込む
-
-% --------------------------------------------------------------------------
-%		ハイパーリンク
-% --------------------------------------------------------------------------
-
-%目次にもハイパーリンクが付く. プリアンブルのできるだけ後ろに書く. 
-\usepackage[luatex, pdfencoding=auto,hypertexnames=false]{hyperref}
-\hypersetup{% hyperrefオプションリスト
-	colorlinks=true,
-	linkcolor=orange, % リンクの色
-	citecolor=cyan, % 引用文献の色
-	urlcolor=violet, % URLの色
-}
-
-% --------------------------------------------------------------------------
-%		定理環境と相互参照
-% --------------------------------------------------------------------------
-
-%	パッケージ
-\usepackage[most]{tcolorbox} % 定理環境に枠を付けるために必要
-\tcbuselibrary{breakable, skins, theorems, listingsutf8} % 定理環境に枠を付けるために必要
-
-%枠付き節見出しのために必要
-\usetikzlibrary{calc}
-\usepackage[explicit]{titlesec}
-
-% 参照番号の設定
-\numberwithin{equation}{section} % 式番号を「(1.1)」のように出力
-\newtheorem{theoremcounter}{}[section] % 定理番号を節ごとに付ける. [chapter] に変更すれば章ごと.
-\newtheorem{exercisecounter}{} % 演習問題は通し番号. [section] や [chapter] を末尾に付ければ節ごと・章ごと.
-
-% 自作スタイルファイル読み込み
-\usepackage[soft]{mytheoremcolor} % soft: フラットデザイン, オプションなし: 従来のデザイン. カラフルな定理環境. 「C:\w32tex\share\texmf-local\tex\(好きなファイル名)」に置いたmytheoremcolor.styを読み込む
-\usepackage{myprogram} % ハイライト付きソースコード. 「C:\w32tex\share\texmf-local\tex\(好きなファイル名)」に置いたmyprogram.styを読み込む
-
-% --------------------------------------------------------------------------
-%		タイトルのデザイン
-% --------------------------------------------------------------------------
-
-\makeatletter
-\def\thickhrulefill{\leavevmode \leaders \hrule height 1pt\hfill \kern \z@}
-\renewcommand{\maketitle}{\begin{titlepage}%
-		\let\footnotesize\small
-		\let\footnoterule\relax
-		\parindent \z@
-		\reset@font
-		\null\vfil
-		\begin{center}
-			\Huge \@title
-		\end{center}
-		\par
-		\hrule height 4pt
-		\par
-		\vskip 40\p@
-		\begin{flushright}
-			\LARGE \@author \par
-		\end{flushright}
-		\vskip 30\p@
-		%		\vfil\null
-		\begin{flushright}
-			{\large \@date}%
-		\end{flushright}
-		\vskip 30\p@		
-		%目次部分
-		\begin{contentsbox}
-			\makeatletter
-			\@starttoc{toc}
-			\makeatother
-		\end{contentsbox}
-	\end{titlepage}%
-	\setcounter{footnote}{0}%
-}
-\makeatother
-
-% soft オプションでは, 表紙を独立させずタイトルと目次を本文に続ける.
-\ifmycolorsoft
-	\makeatletter
-	\renewcommand{\maketitle}{%
-		\thispagestyle{plain}%
-		\par\noindent{\Huge\rmfamily\mdseries\color{NoteInk}\@title\par}%
-		\vspace{3mm}%
-		\noindent{\normalsize\rmfamily\@author\par}%
-		\vspace{1mm}%
-		\noindent{\small\rmfamily\@date\par}%
-		\vspace{4mm}%
-		\noindent\textcolor{NoteRule}{\rule{\linewidth}{0.65pt}}\par
-		\begin{contentsbox}
-			\@starttoc{toc}
-		\end{contentsbox}
-	}
-	\makeatother
-\fi
+\usepackage[soft,articletitle]{mytheoremcolor} % classic で従来のデザイン
+\usepackage{myprogram}
 
 % --------------------------------------------------------------------------
 \begin{document}
@@ -160,8 +64,8 @@
 % --------------------------------------------------------------------------
 
 \begin{itemize}
-	\item 　タイトルのデザインはプリアンブルの「タイトルのデザイン」の項目から変更できる. 
-	\item 定理環境, セクションの区切り, 目次のデザインはmytheoremcolor.styで設定を変更できる. 
+	\item タイトルと目次のデザインはmytheoremcolor.styで設定を変更できる. 
+	\item soft を classic に変更すると従来のデザインになる. 
 \end{itemize}
 
 なお, これらを弄るのは結構大変である. 
