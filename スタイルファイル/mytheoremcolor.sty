@@ -3,8 +3,7 @@
 % --------------------------------------------------------------------------
 
 \ProvidesPackage{mytheoremcolor}[2026/12/13 Colored theorem styles]
-\newif\ifmycolorarticletitle
-\DeclareOption{articletitle}{\mycolorarticletitletrue}
+\DeclareOption{articletitle}{} % 旧原稿との互換性のため
 \DeclareOption{soft}{} % 既存の原稿との互換性のため
 \ProcessOptions\relax
 
@@ -61,6 +60,7 @@
 \definecolor{NoteLink}{HTML}{245B91}
 \definecolor{NoteInk}{HTML}{243244}
 \colorlet{NoteSection}{NoteInk!50!NoteBlue}
+\colorlet{NoteSectionBackground}{NoteBlue!18!white}
 \colorlet{NoteRule}{NoteGray!25!white}
 \hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,linktoc=all}
 
@@ -250,7 +250,7 @@
 	\mycolorsectionextra=\dimexpr\ht\mycolorsectiontext+\dp\mycolorsectiontext-\baselineskip\relax
 	\ifdim\mycolorsectionextra<0pt \mycolorsectionextra=0pt\fi
 	\fcolorbox{NoteRule}{white}{%
-		\colorbox{NoteBlue!18!white}{\makebox[\mycolorsectionwidth]{%
+		\colorbox{NoteSectionBackground}{\makebox[\mycolorsectionwidth]{%
 			\rule[\dimexpr-.58em-.5\mycolorsectionextra\relax]{0pt}{\dimexpr1.92em+\mycolorsectionextra\relax}%
 			\textcolor{NoteSection}{\thesection}}}%
 		\hspace{.72em}\usebox{\mycolorsectiontext}\hspace{.72em}}%
@@ -262,7 +262,7 @@
 \titlespacing*{\section}{0pt}{3mm}{2mm}
 \titlespacing*{\subsection}{0pt}{3mm}{1.5mm}
 
-% 目次: 定義と同じ青を使用. 実際の .toc を読み込み, リンクも保持する.
+% 目次: 節見出しと同じ青を使用. 実際の .toc を読み込み, リンクも保持する.
 % 目次内だけに適用する設定（ltjsarticle / ltjsreport）.
 \newcommand{\mycolorsofttocsetup}{%
 	\setlength{\parindent}{0pt}%
@@ -270,9 +270,6 @@
 	\def\@pnumwidth{2.5em}%
 	\def\@tocrmarg{3em}%
 	\let\jsTocLine\hfill
-	% 目次の節番号のみ基調色で強調する.
-	\let\mycolororiginalnumberline\numberline
-	\def\numberline##1{\mycolororiginalnumberline{\textcolor{NoteLink}{##1}}}%
 	\def\l@section##1##2{%
 		\ifnum\c@tocdepth>0\relax
 			\par\addvspace{4pt}%
@@ -289,28 +286,26 @@
 % Header Band: 見出しのみ淡い青, 本文は白, 外周は既存の薄いグレー.
 \newtcolorbox{contentsbox}{%
 	enhanced,breakable,sharp corners,boxrule=0.65pt,
-	colframe=NoteRule,colback=white,colbacktitle=NoteBlue!8!white,
-	coltitle=NoteInk,coltext=NoteInk,titlerule=0pt,
+	colframe=NoteRule,colback=white,colbacktitle=NoteSectionBackground,
+	coltitle=NoteSection,coltext=NoteSection,titlerule=0pt,
 	boxsep=0pt,left=5mm,right=5mm,top=3mm,bottom=4mm,
 	toptitle=2.5mm,bottomtitle=2.5mm,
 	title={目次},fonttitle=\large\gtfamily\sffamily\bfseries,
-	before upper={\hypersetup{linkcolor=NoteInk}\mycolorsofttocsetup},
+	before upper={\hypersetup{linkcolor=NoteSection}\mycolorsofttocsetup},
 	before skip=4mm,after skip=5mm
 }
 
-% タイトルと目次の一体型組版は articletitle を指定した文書だけに適用する.
-\ifmycolorarticletitle
-	\renewcommand{\maketitle}{%
-		\thispagestyle{plain}%
-		\par\noindent{\Huge\rmfamily\mdseries\color{NoteInk}\@title\par}%
-		\vspace{3mm}%
-		\noindent{\normalsize\rmfamily\@author\par}%
-		\vspace{1mm}%
-		\noindent{\small\rmfamily\@date\par}%
-		\vspace{4mm}%
-		\noindent\textcolor{NoteRule}{\rule{\linewidth}{0.65pt}}\par
-		\begin{contentsbox}
-			\@starttoc{toc}
-		\end{contentsbox}
-	}
-\fi
+% タイトルの下に目次を自動で組む.
+\renewcommand{\maketitle}{%
+	\thispagestyle{plain}%
+	\par\noindent{\Huge\rmfamily\mdseries\color{NoteInk}\@title\par}%
+	\vspace{3mm}%
+	\noindent{\normalsize\rmfamily\@author\par}%
+	\vspace{1mm}%
+	\noindent{\small\rmfamily\@date\par}%
+	\vspace{4mm}%
+	\noindent\textcolor{NoteRule}{\rule{\linewidth}{0.65pt}}\par
+	\begin{contentsbox}
+		\@starttoc{toc}
+	\end{contentsbox}
+}
