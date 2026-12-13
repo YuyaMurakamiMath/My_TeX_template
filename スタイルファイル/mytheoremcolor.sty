@@ -1,4 +1,15 @@
 % --------------------------------------------------------------------------
+%		デザインの選択
+% --------------------------------------------------------------------------
+
+\ProvidesPackage{mytheoremcolor}[2026/12/13 Colored theorem styles]
+\newif\ifmycolorsoft
+\DeclareOption{classic}{\mycolorsoftfalse}
+\DeclareOption{soft}{\mycolorsofttrue}
+\ExecuteOptions{classic}
+\ProcessOptions\relax
+
+% --------------------------------------------------------------------------
 %		zref-cleverパッケージ
 % --------------------------------------------------------------------------
 
@@ -359,3 +370,78 @@
 }
 
 % --------------------------------------------------------------------------
+
+% --------------------------------------------------------------------------
+%		Soft Accent デザイン（soft オプション）
+% --------------------------------------------------------------------------
+
+\ifmycolorsoft
+	% アクセントカラーは4色. 背景は同じ色を白で薄める.
+	\definecolor{NoteBlue}{HTML}{315D80}
+	\definecolor{NoteMauve}{HTML}{876078}
+	\definecolor{NoteGreen}{HTML}{3D7368}
+	\definecolor{NoteGray}{HTML}{596B82}
+	\definecolor{NoteLink}{HTML}{245B91}
+	\definecolor{NoteInk}{HTML}{243244}
+	\colorlet{NoteRule}{NoteGray!25!white}
+	\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,linktoc=all}
+
+	\tcbset{
+		softaccent/.style={
+			enhanced,breakable,sharp corners,frame hidden,boxrule=0pt,
+			boxsep=0pt,left=11pt,right=11pt,top=7pt,bottom=7pt,
+			toptitle=6pt,bottomtitle=3pt,
+			before skip=9pt,after skip=9pt,
+			fonttitle=\gtfamily\sffamily\bfseries\upshape,
+			coltext=NoteInk,after title={\vspace{1pt}},
+			before upper={\setlength{\parindent}{1\zw}},
+			before lower={\setlength{\parindent}{1\zw}},
+			colback=#1!8!white,colbacktitle=#1!8!white,coltitle=#1,
+			borderline west={2.3pt}{0pt}{#1},titlerule=0pt
+		},
+		mythm/.style={softaccent=NoteMauve},
+		mydfn/.style={softaccent=NoteBlue},
+		mylem/.style={softaccent=NoteGreen},
+		myexc/.style={softaccent=NoteGray}
+	}
+
+	% 節見出しは枠を使わず, 番号と文字の大きさで階層を示す.
+	\titleformat{\section}[block]{\Large\gtfamily\sffamily\bfseries\color{NoteInk}}{\textcolor{NoteLink}{\thesection}}{0.75em}{#1}
+	\titleformat{name=\section,numberless}[block]{\Large\gtfamily\sffamily\bfseries\color{NoteInk}}{}{0pt}{#1}
+	\titleformat{\subsection}[block]{\large\gtfamily\sffamily\bfseries\color{NoteInk}}{\textcolor{NoteLink}{\thesubsection}}{0.75em}{#1}
+	\titleformat{name=\subsection,numberless}[block]{\large\gtfamily\sffamily\bfseries\color{NoteInk}}{}{0pt}{#1}
+	\titlespacing*{\section}{0pt}{3mm}{2mm}
+	\titlespacing*{\subsection}{0pt}{3mm}{1.5mm}
+
+	% 目次: 定義と同じ青を使用. 実際の .toc を読み込み, リンクも保持する.
+	% 目次内だけに適用する設定（ltjsarticle / ltjsreport）.
+	\newcommand{\mycolorsofttocsetup}{%
+		\setlength{\parindent}{0pt}%
+		\def\@pnumwidth{2.5em}%
+		\def\@tocrmarg{3em}%
+		\let\jsTocLine\hfill
+		\def\l@section##1##2{%
+			\ifnum\c@tocdepth>0\relax
+				\par\addvspace{3.4mm}%
+				{\gtfamily\sffamily\bfseries\@dottedtocline{1}{0pt}{2.2em}{##1}{##2}}%
+				\nobreak\vspace{1.1mm}%
+			\fi
+		}%
+		\def\l@subsection##1##2{%
+			{\small\@dottedtocline{2}{2.2em}{3.2em}{##1}{##2}}%
+		}%
+		\def\l@subsubsection##1##2{%
+			{\small\@dottedtocline{3}{5.4em}{4em}{##1}{##2}}%
+		}%
+	}
+	\renewtcolorbox{contentsbox}{%
+		enhanced,breakable,sharp corners,frame hidden,boxrule=0pt,
+		colback=NoteBlue!8!white,colbacktitle=NoteBlue!8!white,
+		coltitle=NoteInk,coltext=NoteInk,
+		borderline west={2.3pt}{0pt}{NoteBlue},titlerule=0pt,
+		boxsep=0pt,left=5mm,right=5mm,top=1mm,bottom=5mm,
+		toptitle=4mm,bottomtitle=0mm,
+		title={目次},fonttitle=\Large\gtfamily\sffamily\bfseries,
+		before upper={\mycolorsofttocsetup},before skip=4mm,after skip=5mm
+	}
+\fi
