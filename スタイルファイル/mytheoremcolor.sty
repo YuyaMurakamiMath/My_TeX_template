@@ -4,10 +4,20 @@
 
 \ProvidesPackage{mytheoremcolor}[2026/12/13 Colored theorem styles]
 \newif\ifmycolorsoft
+\newif\ifmycolorarticletitle
+\DeclareOption{articletitle}{\mycolorarticletitletrue}
 \DeclareOption{classic}{\mycolorsoftfalse}
 \DeclareOption{soft}{\mycolorsofttrue}
 \ExecuteOptions{classic}
 \ProcessOptions\relax
+
+% 枠と見出しに必要なパッケージ
+\RequirePackage{amsmath,amsthm}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{breakable,skins,theorems,listingsutf8}
+\usetikzlibrary{calc}
+\RequirePackage[explicit]{titlesec}
+\RequirePackage{hyperref}
 
 % --------------------------------------------------------------------------
 %		zref-cleverパッケージ
@@ -416,21 +426,21 @@
 	% 目次内だけに適用する設定（ltjsarticle / ltjsreport）.
 	\newcommand{\mycolorsofttocsetup}{%
 		\setlength{\parindent}{0pt}%
+		\setlength{\parskip}{0pt}%
 		\def\@pnumwidth{2.5em}%
 		\def\@tocrmarg{3em}%
 		\let\jsTocLine\hfill
 		\def\l@section##1##2{%
 			\ifnum\c@tocdepth>0\relax
-				\par\addvspace{3.4mm}%
-				{\gtfamily\sffamily\bfseries\@dottedtocline{1}{0pt}{2.2em}{##1}{##2}}%
-				\nobreak\vspace{1.1mm}%
+				\par\addvspace{4pt}%
+				{\gtfamily\sffamily\bfseries\@dottedtocline{1}{0pt}{1.9em}{##1}{##2}}%
 			\fi
 		}%
 		\def\l@subsection##1##2{%
-			{\small\@dottedtocline{2}{2.2em}{3.2em}{##1}{##2}}%
+			{\small\@dottedtocline{2}{1.9em}{2.8em}{##1}{##2}}%
 		}%
 		\def\l@subsubsection##1##2{%
-			{\small\@dottedtocline{3}{5.4em}{4em}{##1}{##2}}%
+			{\small\@dottedtocline{3}{4.7em}{3.6em}{##1}{##2}}%
 		}%
 	}
 	\renewtcolorbox{contentsbox}{%
@@ -438,9 +448,68 @@
 		colback=NoteBlue!8!white,colbacktitle=NoteBlue!8!white,
 		coltitle=NoteInk,coltext=NoteInk,
 		borderline west={2.3pt}{0pt}{NoteBlue},titlerule=0pt,
-		boxsep=0pt,left=5mm,right=5mm,top=1mm,bottom=5mm,
-		toptitle=4mm,bottomtitle=0mm,
-		title={目次},fonttitle=\Large\gtfamily\sffamily\bfseries,
+		boxsep=0pt,left=5mm,right=5mm,top=0mm,bottom=4mm,
+		toptitle=4mm,bottomtitle=3mm,
+		title={目次},fonttitle=\large\gtfamily\sffamily\bfseries,
 		before upper={\mycolorsofttocsetup},before skip=4mm,after skip=5mm
 	}
+\fi
+
+% タイトルと目次の一体型組版は articletitle を指定した文書だけに適用する.
+\ifmycolorarticletitle
+\ifmycolorsoft\else
+	\hypersetup{colorlinks=true,linkcolor=orange,citecolor=cyan,urlcolor=violet}
+\fi
+% --------------------------------------------------------------------------
+%		タイトルのデザイン
+% --------------------------------------------------------------------------
+
+\def\thickhrulefill{\leavevmode \leaders \hrule height 1pt\hfill \kern \z@}
+\renewcommand{\maketitle}{\begin{titlepage}%
+		\let\footnotesize\small
+		\let\footnoterule\relax
+		\parindent \z@
+		\reset@font
+		\null\vfil
+		\begin{center}
+			\Huge \@title
+		\end{center}
+		\par
+		\hrule height 4pt
+		\par
+		\vskip 40\p@
+		\begin{flushright}
+			\LARGE \@author \par
+		\end{flushright}
+		\vskip 30\p@
+		%		\vfil\null
+		\begin{flushright}
+			{\large \@date}%
+		\end{flushright}
+		\vskip 30\p@		
+		%目次部分
+		\begin{contentsbox}
+			\@starttoc{toc}
+		\end{contentsbox}
+	\end{titlepage}%
+	\setcounter{footnote}{0}%
+}
+
+% soft オプションでは, 表紙を独立させずタイトルと目次を本文に続ける.
+\ifmycolorsoft
+	\renewcommand{\maketitle}{%
+		\thispagestyle{plain}%
+		\par\noindent{\Huge\rmfamily\mdseries\color{NoteInk}\@title\par}%
+		\vspace{3mm}%
+		\noindent{\normalsize\rmfamily\@author\par}%
+		\vspace{1mm}%
+		\noindent{\small\rmfamily\@date\par}%
+		\vspace{4mm}%
+		\noindent\textcolor{NoteRule}{\rule{\linewidth}{0.65pt}}\par
+		\begin{contentsbox}
+			\@starttoc{toc}
+		\end{contentsbox}
+	}
+\fi
+
 \fi
