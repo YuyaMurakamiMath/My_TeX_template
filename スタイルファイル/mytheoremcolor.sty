@@ -1,47 +1,35 @@
 % --------------------------------------------------------------------------
-%		cleverefパッケージ
+%		zref-cleverパッケージ
 % --------------------------------------------------------------------------
 
-\usepackage[noabbrev,nameinlink,capitalize]{cleveref} % amsmath → hyperref → cleveref → autonum の順で読み込む
-\usepackage{autonum}% 参照した数式だけに番号を振る. *付き数式環境は使えない
+\RequirePackage{zref-clever,mathtools,aliascnt}
+\mathtoolsset{showonlyrefs}
+\zcsetup{
+	noabbrev,
+	nameinlink,
+	cap,
+	namesep = {\nobreak},
+	pairsep = {, },
+	tpairsep = {, },
+	rangesep = {--},
+	countertype = {subsection=subsection,subsubsection=subsubsection,enumi=enumi,enumii=enumii,enumiii=enumiii,enumiv=enumiv}
+}
 
-\newcommand{\crefrangeconjunction}{--} % 3 つ以上連番で参照するときの表記を設定
-\newcommand{\crefrangepreconjunction}{}
-\newcommand{\crefrangepostconjunction}{}
-\newcommand{\crefpairconjunction}{, }
-\newcommand{\crefmiddleconjunction}{, }
-\newcommand{\creflastconjunction}{, }
-\newcommand{\crefpairgroupconjunction}{, }
-\newcommand{\crefmiddlegroupconjunction}{, }
-\newcommand{\creflastgroupconjunction}{, }
-
-% --------------------------------------------------------------------------
-%		数式
-% --------------------------------------------------------------------------
-
-\crefname{equation}{式}{式}                % 数式参照時の表記を設定
-
-% --------------------------------------------------------------------------
-%		図表
-% --------------------------------------------------------------------------
-
-\crefname{fig}{図}{図}
-\crefname{subfig}{図}{図}
-\crefname{tab}{表}{表}
-\crefname{subtab}{表}{表}
-
-% --------------------------------------------------------------------------
-%		節番号など
-% --------------------------------------------------------------------------
-
-\crefname{part}{}{}
-\creflabelformat{part}{#2#1部#3}
-\crefname{chapter}{}{}
-\creflabelformat{chapter}{#2#1章#3}
-\crefname{section}{}{}
-\creflabelformat{section}{#2#1節#3}
-\crefname{subsection}{}{}
-\creflabelformat{subsection}{#2#1項#3}
+\zcRefTypeSetup{equation}{Name-sg=,name-sg=,Name-pl=,name-pl=}
+\zcRefTypeSetup{figure}{Name-sg=図,name-sg=図,Name-pl=図,name-pl=図}
+\zcRefTypeSetup{subfigure}{Name-sg=図,name-sg=図,Name-pl=図,name-pl=図}
+\zcRefTypeSetup{table}{Name-sg=表,name-sg=表,Name-pl=表,name-pl=表}
+\zcRefTypeSetup{subtable}{Name-sg=表,name-sg=表,Name-pl=表,name-pl=表}
+\zcRefTypeSetup{part}{Name-sg=,name-sg=,Name-pl=,name-pl=,refbounds={,,部,}}
+\zcRefTypeSetup{chapter}{Name-sg=,name-sg=,Name-pl=,name-pl=,refbounds={,,章,}}
+\zcRefTypeSetup{section}{Name-sg=,name-sg=,Name-pl=,name-pl=,refbounds={,,節,}}
+\zcRefTypeSetup{subsection}{Name-sg=,name-sg=,Name-pl=,name-pl=,refbounds={,,項,}}
+\zcRefTypeSetup{subsubsection}{Name-sg=,name-sg=,Name-pl=,name-pl=,refbounds={,,項,}}
+\zcRefTypeSetup{appendix}{Name-sg=補遺,name-sg=補遺,Name-pl=補遺,name-pl=補遺}
+\zcRefTypeSetup{enumi}{Name-sg=,name-sg=,Name-pl=,name-pl=}
+\zcRefTypeSetup{enumii}{Name-sg=,name-sg=,Name-pl=,name-pl=}
+\zcRefTypeSetup{enumiii}{Name-sg=,name-sg=,Name-pl=,name-pl=}
+\zcRefTypeSetup{enumiv}{Name-sg=,name-sg=,Name-pl=,name-pl=}
 
 % --------------------------------------------------------------------------
 %		目次の枠囲み
@@ -162,8 +150,8 @@
 	{\vspace{-10pt}}% 見出し文字列の前に入れる文字
 	[]% 見出し文字列の後に入れる文字
 
-%セクション枠囲み周りの空白
-\titlespacing{\section}
+%サブセクション枠囲み周りの空白
+\titlespacing{\subsection}
 {0pt}%見出し左の空き（hang，block，display，frameの時）または見出しの長さ（その他）
 {3em}%見出し上の空き
 {1em}%見出しとその後の本文との空き. hang/block/display/frameとその他で方向が異なる
@@ -173,118 +161,114 @@
 %		定理環境
 % --------------------------------------------------------------------------
 
-%mythmオプションの定義（定理環境のタネ）
-%色名
+% 色と枠のデザイン
 \definecolor{burgundy}{rgb}{0.5, 0.0, 0.13}
-%注釈の設定
-%注釈が2行に亙る場合はみ出てしまう。多分tcolorboxじゃなくてtcboxを使ってるから。対処法不明
-\tcbset{formbox/.style={
-	enhanced,%%%tikzを用いた記法の処理
-	tikznode,%注釈が2行に亙る場合に改行する処理。でもうまくいかない
-	frame empty,%
-	size=minimal,%
-	boxsep=2pt,%
-	arc=1pt,%
-	on line,%
-	colback=burgundy!2!white,%%%本文の背景色
-}}
-\newtcbox{\formboxthm}{formbox}
-%定理環境の設定
-\tcbset{mythm/.style={fonttitle=\gtfamily\sffamily\bfseries\upshape,		
-		enhanced,%%%tikzを用いた記法の処理
-		colframe=burgundy,%%%本文の枠の色
-		colback=burgundy!2!white,%%%本文の背景色
-		colbacktitle=burgundy,%%%タイトルの背景の色
-%		coltitle=black,%%%タイトルの色
-		description formatter=\formboxthm,%注釈欄
-		boxrule=2pt,%%%枠線の太さ
-%		borderline north={2pt}{-2pt}{burgundy},%枠の上に線
-		borderline south={2pt}{-2pt}{burgundy},%枠の下に線
-		left*=1\zw,right*=1\zw,%%%box内左右の余白
-		theorem style=standard,
-		breakable,%%%ページまたぎOK
-		sharp corners,%%%左上の角の調整 
+\definecolor{charcoal}{rgb}{0.21, 0.27, 0.31}
+\tcbset{
+	mythm/.style={
+		fonttitle=\gtfamily\sffamily\bfseries\upshape,
+		enhanced,
+		colframe=burgundy,
+		colback=burgundy!2!white,
+		colbacktitle=burgundy,
+		coltitle=white,
+		boxrule=2pt,
+		borderline south={2pt}{-2pt}{burgundy},
+		left*=1\zw,right*=1\zw,
+		breakable,
+		sharp corners,
 		before skip=8pt,
 		after skip=10pt,
-		before upper={\setlength{\parindent}{1\zw}}, % 行頭のインデント処理
-		before lower={\setlength{\parindent}{1\zw}} % 行頭のインデント処理
-}}
+		before upper={\setlength{\parindent}{1\zw}},
+		before lower={\setlength{\parindent}{1\zw}}
+	},
+	mydfn/.style={mythm,
+		colframe=blue!30!black,
+		colback=blue!30!black!2!white,
+		colbacktitle=blue!10!black,
+		borderline south={2pt}{-2pt}{blue!30!black}
+	},
+	mylem/.style={mythm,
+		colframe=green!30!black,
+		colback=green!30!black!2!white,
+		colbacktitle=green!30!black,
+		borderline south={2pt}{-2pt}{green!30!black}
+	},
+	myexc/.style={mythm,
+		colframe=charcoal,
+		colback=charcoal!2!white,
+		colbacktitle=charcoal,
+		borderline south={2pt}{-2pt}{charcoal}
+	}
+}
 
-\newtcbtheorem[use counter from=theoremcounter,crefname={定理}{定理}]{thm}{定理}{mythm}{thm}
-\newtcbtheorem[use counter from=theoremcounter,crefname={命題}{命題}]{prop}{命題}{mythm}{prop}
-\newtcbtheorem[use counter from=theoremcounter,crefname={系}{系}]{cor}{系}{mythm}{cor}
-\newtcbtheorem[use counter from=theoremcounter,crefname={予想}{予想}]{conj}{予想}{mythm}{conj}
-\newtcbtheorem[use counter from=theoremcounter,crefname={疑問}{疑問}]{que}{疑問}{mythm}{que}
+% 定理番号は aliascnt で共有し, 参照の種類は環境ごとに区別する.
+% カウンタのリセット元も zref-clever に伝える（節をまたぐ参照のため）.
+\ExplSyntaxOn
+\cs_new_protected:Npn \mycolor_set_reset:nn #1#2
+  {
+    \clist_map_inline:nn {part,chapter,section,subsection,subsubsection,paragraph,subparagraph}
+      {
+        \cs_if_exist:cT {cl@##1}
+          {
+            \tl_map_tokens:cn {cl@##1}
+              {\mycolor_check_reset:nnnn {#1}{#2}{##1}}
+          }
+      }
+  }
+\cs_new_protected:Npn \mycolor_check_reset:nnnn #1#2#3#4
+  {\str_if_eq:nnT {#2}{#4} {\zcsetup{counterresetby={#1=#3}}}}
+\cs_new_eq:NN \mycolorsetreset \mycolor_set_reset:nn
+\ExplSyntaxOff
 
-%mydfnオプションの定義
-%注釈の設定
-\tcbset{formboxdfn/.style={formbox,
-		colback=blue!30!black!2!white,%%%本文の背景色
-}}
-\newtcbox{\formboxdfn}{formboxdfn}
-%定理環境の設定
-\tcbset{mydfn/.style={mythm,
-	colframe=blue!30!black,%%%本文の枠の色
-	colback=blue!30!black!2!white,%%%本文の背景色
-	colbacktitle=blue!10!black,%%%タイトルの背景の色
-%	coltitle=black,%%%タイトルの色
-	description formatter=\formboxdfn,%注釈欄
-%	borderline north={2pt}{-2pt}{blue!30!black},%枠の上に線
-	borderline south={2pt}{-2pt}{blue!30!black},%枠の下に線
-}}
+% #1: 環境名, #2: 見出し, #3: 枠のスタイル, #4: 共有カウンタ
+\newcommand{\mycolornewtheorem}[4]{%
+	\newaliascnt{#1}{#4}%
+	\mycolorsetreset{#1}{#4}%
+	\zcRefTypeSetup{#1}{Name-sg=#2,name-sg=#2,Name-pl=#2,name-pl=#2}%
+	\NewDocumentEnvironment{#1}{O{}}{%
+		\par
+		% タイトルの組版時には番号が必要. 実際の参照ステップは枠内で行う.
+		\addtocounter{#1}{1}%
+		\begin{tcolorbox}[#3,title={#2~\csname the#1\endcsname\mycolortitle{##1}}]%
+		\addtocounter{#1}{-1}%
+		\refstepcounter{#1}%
+		\def\@currentlabelname{##1}%
+	}{\end{tcolorbox}}%
+	\mycolornewunnumbered{#1*}{#2}{#3}%
+}
+\newcommand{\mycolortitle}[1]{\if\relax\detokenize{#1}\relax\else: #1\fi}
+\newcommand{\mycolornewunnumbered}[3]{%
+	\NewDocumentEnvironment{#1}{O{}}{%
+		\begin{tcolorbox}[#3,title={#2\mycolortitle{##1}}]%
+	}{\end{tcolorbox}}%
+}
 
-\newtcbtheorem[use counter from=theoremcounter,crefname={定義}{定義}]{dfn}{定義}{mydfn}{dfn}
-\newtcbtheorem[use counter from=theoremcounter,crefname={記号}{記号}]{symb}{記号}{mydfn,
-	theorem name,%定理番号を付けない
-}{}
-%\newtcbtheorem[use counter from=theoremcounter,crefname={記法}{記法}]{nota*}{記法}{mydfn,
-%theorem name,%定理番号を付けない
-%}{}
-\newtcbtheorem[use counter from=theoremcounter,crefname={記法}{記法}]{nota}{記法}{mydfn}{nota}
-
-
-%mylemオプションの定義
-%注釈の設定
-\tcbset{formboxlem/.style={formbox,
-		colback=green!30!black!2!white,%%%本文の背景色
-}}
-\newtcbox{\formboxlem}{formboxlem}
-\tcbset{mylem/.style={mythm,
-	colframe=green!30!black,%%%本文の枠の色
-	colback=green!30!black!2!white,%%%本文の背景色
-	colbacktitle=green!30!black,%%%タイトルの背景の色
-	description formatter=\formboxlem,%注釈欄
-	borderline south={2pt}{-2pt}{green!30!black},
-}}
-
-\newtcbtheorem[use counter from=theoremcounter,crefname={補題}{補題}]{lem}{補題}{mylem}{lem}
-\newtcbtheorem[use counter from=theoremcounter,crefname={注意}{注意}]{rem}{注意}{mylem}{rem}
-\newtcbtheorem[use counter from=theoremcounter,crefname={主張}{主張}]{clm}{主張}{mylem}{clm}
-\newtcbtheorem[use counter from=theoremcounter,crefname={例}{例}]{ex}{例}{mylem}{ex}
-\newtcbtheorem[use counter from=theoremcounter,crefname={観察}{観察}]{obs}{観察}{mylem}{obs}
-
-%myexcオプションの定義
-\definecolor{charcoal}{rgb}{0.21, 0.27, 0.31}
-%注釈の設定
-\tcbset{formboxexc/.style={formbox,
-		colback=charcoal!2!white,%%%本文の背景色
-}}
-\newtcbox{\formboxexc}{formboxexc}
-\tcbset{myexc/.style={mythm,
-	colframe=charcoal,%%%本文の枠の色
-	colback=charcoal!2!white,%%%本文の背景色
-	colbacktitle=charcoal,%%%タイトルの背景の色
-	description formatter=\formboxexc,%注釈欄
-	borderline south={2pt}{-2pt}{charcoal},
-}}
-
-\newtcbtheorem[use counter from=exercisecounter,crefname={演習問題}{演習問題}]{exc}{演習問題}{myexc}{exc}
+\mycolornewtheorem{thm}{定理}{mythm}{theoremcounter}
+\mycolornewtheorem{prop}{命題}{mythm}{theoremcounter}
+\mycolornewtheorem{cor}{系}{mythm}{theoremcounter}
+\mycolornewtheorem{conj}{予想}{mythm}{theoremcounter}
+\mycolornewtheorem{que}{疑問}{mythm}{theoremcounter}
+\mycolornewtheorem{dfn}{定義}{mydfn}{theoremcounter}
+\mycolornewtheorem{notn}{記法}{mydfn}{theoremcounter}
+\mycolornewtheorem{assump}{仮定}{mydfn}{theoremcounter}
+\mycolornewtheorem{lem}{補題}{mylem}{theoremcounter}
+\mycolornewtheorem{rem}{注意}{mylem}{theoremcounter}
+\mycolornewtheorem{clm}{主張}{mylem}{theoremcounter}
+\mycolornewtheorem{ex}{例}{mylem}{theoremcounter}
+\mycolornewtheorem{obs}{観察}{mylem}{theoremcounter}
+\mycolornewtheorem{prob}{問題}{myexc}{theoremcounter}
+\mycolornewtheorem{exc}{演習問題}{myexc}{exercisecounter}
+\mycolornewunnumbered{symb}{記号}{mydfn}
+% 旧環境名の互換エイリアス（引数は新形式）
+\NewDocumentEnvironment{nota}{O{}}{\begin{notn}[#1]}{\end{notn}}
+\NewDocumentEnvironment{nota*}{O{}}{\begin{notn*}[#1]}{\end{notn*}}
 
 % --------------------------------------------------------------------------
 %	証明
 % --------------------------------------------------------------------------
 
-\renewcommand{\proofname}{\bf 証明}
+\renewcommand{\proofname}{\bfseries 証明}
 
 % --------------------------------------------------------------------------
 %	枠囲み
@@ -312,7 +296,7 @@
 	colframe=yellow!20!black,
 	sharp corners,rounded corners=southeast,arc is angular,arc=3mm,
 	before upper={\setlength{\parindent}{1\zw}}, % 行頭のインデント処理
-	before lower={\setlength{\parindent}{1\zw}} % 行頭のインデント処理
+	before lower={\setlength{\parindent}{1\zw}}, % 行頭のインデント処理
 	underlay={%
 		\path[fill=tcbcolback!80!black] ([yshift=3mm]interior.south east)--++(-0.4,-0.1)--++(0.1,-0.2);
 		\path[draw=tcbcolframe,shorten <=-0.05mm,shorten >=-0.05mm] ([yshift=3mm]interior.south east)--++(-0.4,-0.1)--++(0.1,-0.2);
@@ -368,10 +352,8 @@
 	underlay middle={\draw[decorate,decoration={spiral}]  ($(interior.north west)+(1.375,0)$)--($(interior.south west)+(1.375,0)$);},%ページをまたぐときの途中のページの枠のデザイン
 	underlay last={\draw[decorate,decoration={spiral}]  ($(interior.north west)+(1.375,0)$)--($(interior.south west)+(1.375,0)$);},%ページをまたぐときの最後のページの枠のデザイン
 	%ここからはオプションの定義↓↓↓
-	IfValueTF={#1}%#1があるかないかによって次のように処理が異なる
-	{title=#1}%#1があるときは、#1をtitleとする（title枠が描かれる）
-	{},%#1がないときは、title枠なし
-	#3%#3があるときは、#3を枠のデザインとして追加する
+	title={#1},% 空のタイトルは表示しない
+	#3,% 追加のtcolorboxオプション
 	before upper={\setlength{\parindent}{1\zw}}, % 行頭のインデント処理
 	before lower={\setlength{\parindent}{1\zw}} % 行頭のインデント処理
 }
