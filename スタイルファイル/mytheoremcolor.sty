@@ -258,7 +258,7 @@
 	}{\end{tcolorbox}}%
 	\mycolornewunnumbered{#1*}{#2}{#3}%
 }
-\newcommand{\mycolortitle}[1]{\if\relax\detokenize{#1}\relax\else: #1\fi}
+\newcommand{\mycolortitle}[1]{\if\relax\detokenize{#1}\relax\else\space(#1)\fi}
 \newcommand{\mycolornewunnumbered}[3]{%
 	\NewDocumentEnvironment{#1}{O{}}{%
 		\begin{tcolorbox}[#3,title={#2\mycolortitle{##1}}]%
@@ -430,6 +430,9 @@
 		\def\@pnumwidth{2.5em}%
 		\def\@tocrmarg{3em}%
 		\let\jsTocLine\hfill
+		% 目次の節番号のみ基調色で強調する.
+		\let\mycolororiginalnumberline\numberline
+		\def\numberline##1{\mycolororiginalnumberline{\textcolor{NoteLink}{##1}}}%
 		\def\l@section##1##2{%
 			\ifnum\c@tocdepth>0\relax
 				\par\addvspace{4pt}%
@@ -443,15 +446,16 @@
 			{\small\@dottedtocline{3}{4.7em}{3.6em}{##1}{##2}}%
 		}%
 	}
+	% Header Band: 見出しのみ淡い青, 本文は白, 外周は既存の薄いグレー.
 	\renewtcolorbox{contentsbox}{%
-		enhanced,breakable,sharp corners,frame hidden,boxrule=0pt,
-		colback=NoteBlue!8!white,colbacktitle=NoteBlue!8!white,
-		coltitle=NoteInk,coltext=NoteInk,
-		borderline west={2.3pt}{0pt}{NoteBlue},titlerule=0pt,
-		boxsep=0pt,left=5mm,right=5mm,top=0mm,bottom=4mm,
-		toptitle=4mm,bottomtitle=3mm,
+		enhanced,breakable,sharp corners,boxrule=0.65pt,
+		colframe=NoteRule,colback=white,colbacktitle=NoteBlue!8!white,
+		coltitle=NoteInk,coltext=NoteInk,titlerule=0pt,
+		boxsep=0pt,left=5mm,right=5mm,top=3mm,bottom=4mm,
+		toptitle=2.5mm,bottomtitle=2.5mm,
 		title={目次},fonttitle=\large\gtfamily\sffamily\bfseries,
-		before upper={\mycolorsofttocsetup},before skip=4mm,after skip=5mm
+		before upper={\hypersetup{linkcolor=NoteInk}\mycolorsofttocsetup},
+		before skip=4mm,after skip=5mm
 	}
 \fi
 
