@@ -60,6 +60,7 @@
 \definecolor{NoteGray}{HTML}{596B82}
 \definecolor{NoteLink}{HTML}{245B91}
 \definecolor{NoteInk}{HTML}{243244}
+\colorlet{NoteSection}{NoteInk!50!NoteBlue}
 \colorlet{NoteRule}{NoteGray!25!white}
 \hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,linktoc=all}
 
@@ -249,13 +250,13 @@
 	\mycolorsectionextra=\dimexpr\ht\mycolorsectiontext+\dp\mycolorsectiontext-\baselineskip\relax
 	\ifdim\mycolorsectionextra<0pt \mycolorsectionextra=0pt\fi
 	\fcolorbox{NoteRule}{white}{%
-		\colorbox{NoteBlue!10!white}{\makebox[\mycolorsectionwidth]{%
+		\colorbox{NoteBlue!18!white}{\makebox[\mycolorsectionwidth]{%
 			\rule[\dimexpr-.58em-.5\mycolorsectionextra\relax]{0pt}{\dimexpr1.92em+\mycolorsectionextra\relax}%
 			\textcolor{NoteLink}{\thesection}}}%
 		\hspace{.72em}\usebox{\mycolorsectiontext}\hspace{.72em}}%
 	\endgroup}
-\titleformat{\section}[block]{\Large\gtfamily\sffamily\bfseries\color{NoteInk}}{}{0pt}{\mycolorsectionpanel{#1}}
-\titleformat{name=\section,numberless}[block]{\Large\gtfamily\sffamily\bfseries\color{NoteInk}}{}{0pt}{#1}
+\titleformat{\section}[block]{\Large\gtfamily\sffamily\bfseries\color{NoteSection}}{}{0pt}{\mycolorsectionpanel{#1}}
+\titleformat{name=\section,numberless}[block]{\Large\gtfamily\sffamily\bfseries\color{NoteSection}}{}{0pt}{#1}
 \titleformat{\subsection}[block]{\large\gtfamily\sffamily\bfseries\color{NoteInk}}{\textcolor{NoteLink}{\thesubsection}}{0.75em}{#1}
 \titleformat{name=\subsection,numberless}[block]{\large\gtfamily\sffamily\bfseries\color{NoteInk}}{}{0pt}{#1}
 \titlespacing*{\section}{0pt}{3mm}{2mm}
