@@ -1,21 +1,18 @@
 % --------------------------------------------------------------------------
-%		デザインの選択
+%		Soft Accent
 % --------------------------------------------------------------------------
 
 \ProvidesPackage{mytheoremcolor}[2026/12/13 Colored theorem styles]
-\newif\ifmycolorsoft
 \newif\ifmycolorarticletitle
 \DeclareOption{articletitle}{\mycolorarticletitletrue}
-\DeclareOption{classic}{\mycolorsoftfalse}
-\DeclareOption{soft}{\mycolorsofttrue}
-\ExecuteOptions{classic}
+\DeclareOption{soft}{} % 既存の原稿との互換性のため
 \ProcessOptions\relax
 
 % 枠と見出しに必要なパッケージ
 \RequirePackage{amsmath,amsthm}
 \RequirePackage{tcolorbox}
-\tcbuselibrary{breakable,skins,theorems,listingsutf8}
-\usetikzlibrary{calc}
+\tcbuselibrary{breakable,skins,xparse,hooks}
+\usetikzlibrary{calc,decorations.shapes}
 \RequirePackage[explicit]{titlesec}
 \RequirePackage{hyperref}
 
@@ -53,175 +50,38 @@
 \zcRefTypeSetup{enumiv}{Name-sg=,name-sg=,Name-pl=,name-pl=}
 
 % --------------------------------------------------------------------------
-%		目次の枠囲み
-% --------------------------------------------------------------------------
-
-\newtcolorbox{contentsbox}{%
-	breakable,%%%ページマタギOK
-	enhanced jigsaw,%%%tikzを用いた記法の処理
-	title={目次},
-	fonttitle=\bfseries\Large,
-	colback=white,%%%本文の背景色
-	colframe=red!50!black,%%%本文の枠の色
-	before=\par\bigskip\noindent,
-	%	interior style={fill overzoom image=goldshade.png,fill image opacity=0.25},
-	colbacktitle=red!50!black,%%%タイトルの背景の色
-	enlargepage flexible=\baselineskip,pad at break*=3mm,
-	%	watermark color=yellow!75!red!25!white,
-	%	watermark text={\bfseries\Large Contents},
-	attach boxed title to top center={yshift=-0.25mm-\tcboxedtitleheight/2,yshifttext=2mm-\tcboxedtitleheight/2},
-	boxed title style={enhanced,boxrule=0.5mm,
-		frame code={ \path[tcb fill frame] ([xshift=-4mm]frame.west) -- (frame.north west)
-			-- (frame.north east) -- ([xshift=4mm]frame.east)
-			-- (frame.south east) -- (frame.south west) -- cycle; },
-		%		interior code={ \path[tcb fill interior] ([xshift=-2mm]interior.west)
-		%			-- (interior.north west) -- (interior.north east)
-		%			-- ([xshift=2mm]interior.east) -- (interior.south east) -- (interior.south west)
-		%			-- cycle;}
-	},
-	%	drop fuzzy shadow
-}
-
-% --------------------------------------------------------------------------
-%		節タイトルの枠囲み
-% --------------------------------------------------------------------------
-
-%枠囲み環境のタネ
-\tcbset{sectionboxseed/.style={
-		enhanced,%
-		colback=white,%
-		colframe=black!25!white,%
-		boxrule=1pt,%
-		leftrule=25pt,%
-		%		height=30pt,% 
-		overlay={%
-			\draw node at ($(frame.west) + (12.5pt,0pt)$) {\hbox{\centering\Large\bfseries\gtfamily\thesection}};% 左端中央からleftruleの値の1/2だけずれた位置に数字を入力
-			}%
-		}%
-}
-
-%セクションの枠囲み環境
-\newtcolorbox{sectionbox}{sectionboxseed}
-
-%番号付きセクションの環境設定
-\titleformat{\section} % \sectionを変更する
-	[block] % 形状
-	{}% フォントサイズ
-	{% ラベルの枠囲み
-	\begin{sectionbox}
-		\Large\bfseries\gtfamily#1%
-	\end{sectionbox}
-	}
-	{0pt} % ラベルと見出しの間に入れる空白
-	{\vspace{-10pt}}% 見出し文字列の前に入れる文字
-	[]% 見出し文字列の後に入れる文字
-	
-%セクション枠囲み周りの空白
-\titlespacing{\section}
-{0pt}%見出し左の空き（hang，block，display，frameの時）または見出しの長さ（その他）
-{5em}%見出し上の空き
-{1em}%見出しとその後の本文との空き. hang/block/display/frameとその他で方向が異なる
-[0pt]%見出し右の空き. hang，block，display，frameのみ
-
-%番号無しセクションの枠囲み環境
-\tcbset{sectionboxnumberlessseed/.style={sectionboxseed,
-		overlay={%
-			\draw node at ($(frame.west) + (12.5pt,0pt)$) {\hbox{\centering\Large\bfseries\gtfamily%\thesection
-			}};% 左端中央からleftruleの値の1/2だけずれた位置に数字を入力
-		}%
-	}
-}
-\newtcolorbox{sectionboxnumberless}{sectionboxnumberlessseed}
-
-%番号無しセクションの環境設定
-\titleformat{name=\section,numberless} % \sectionを変更する
-	[block] % 形状
-	{}% フォントサイズ
-	{% ラベルの枠囲み
-	\begin{sectionboxnumberless}
-		\Large\bfseries\gtfamily#1%
-	\end{sectionboxnumberless}
-	}	
-	{0pt} % ラベルと見出しの間に入れる空白
-	{\vspace{-10pt}}% 見出し文字列の前に入れる文字
-	[]% 見出し文字列の後に入れる文字
-
-%サブセクションの枠囲み環境
-\tcbset{subsectionboxseed/.style={sectionboxseed,
-		colback=black!10!white,% background
-		colframe=black!10!white,% frame colour
-		coltext=black, % text color
-		overlay={%
-			\draw node at ($(frame.west) + (15pt,0pt)$) {\hbox{\centering\large\bfseries\gtfamily\thesubsection}};% 左端中央からleftruleの値の1/2だけずれた位置に数字を入力
-			}
-		}
-}
-\newtcolorbox{subsectionbox}{subsectionboxseed}
-
-%番号付きサブセクションの環境設定
-\titleformat{\subsection} % \subsectionを変更する
-	[block] % 形状
-	{}% フォントサイズ
-	{% ラベルの枠囲み
-	\begin{subsectionbox}
-		\Large\bfseries\gtfamily#1%
-	\end{subsectionbox}
-	}
-	{0pt} % ラベルと見出しの間に入れる空白
-	{\vspace{-10pt}}% 見出し文字列の前に入れる文字
-	[]% 見出し文字列の後に入れる文字
-
-%サブセクション枠囲み周りの空白
-\titlespacing{\subsection}
-{0pt}%見出し左の空き（hang，block，display，frameの時）または見出しの長さ（その他）
-{3em}%見出し上の空き
-{1em}%見出しとその後の本文との空き. hang/block/display/frameとその他で方向が異なる
-[0pt]%見出し右の空き. hang，block，display，frameのみ
-
-% --------------------------------------------------------------------------
 %		定理環境
 % --------------------------------------------------------------------------
 
-% 色と枠のデザイン
-\definecolor{burgundy}{rgb}{0.5, 0.0, 0.13}
-\definecolor{charcoal}{rgb}{0.21, 0.27, 0.31}
+% アクセントカラーは4色. 背景は同じ色を白で薄める.
+\definecolor{NoteBlue}{HTML}{315D80}
+\definecolor{NoteMauve}{HTML}{876078}
+\definecolor{NoteGreen}{HTML}{3D7368}
+\definecolor{NoteGray}{HTML}{596B82}
+\definecolor{NoteLink}{HTML}{245B91}
+\definecolor{NoteInk}{HTML}{243244}
+\colorlet{NoteRule}{NoteGray!25!white}
+\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,linktoc=all}
+
 \tcbset{
-	mythm/.style={
+	softaccent/.style={
+		enhanced,breakable,sharp corners,frame hidden,boxrule=0pt,
+		boxsep=0pt,left=11pt,right=11pt,top=7pt,bottom=7pt,
+		toptitle=6pt,bottomtitle=3pt,
+		before skip=9pt,after skip=9pt,
 		fonttitle=\gtfamily\sffamily\bfseries\upshape,
-		enhanced,
-		colframe=burgundy,
-		colback=burgundy!2!white,
-		colbacktitle=burgundy,
-		coltitle=white,
-		boxrule=2pt,
-		borderline south={2pt}{-2pt}{burgundy},
-		left*=1\zw,right*=1\zw,
-		breakable,
-		sharp corners,
-		before skip=8pt,
-		after skip=10pt,
+		coltext=NoteInk,after title={\vspace{1pt}},
 		before upper={\setlength{\parindent}{1\zw}},
-		before lower={\setlength{\parindent}{1\zw}}
+		before lower={\setlength{\parindent}{1\zw}},
+		colback=#1!8!white,colbacktitle=#1!8!white,coltitle=#1,
+		borderline west={2.3pt}{0pt}{#1},titlerule=0pt
 	},
-	mydfn/.style={mythm,
-		colframe=blue!30!black,
-		colback=blue!30!black!2!white,
-		colbacktitle=blue!10!black,
-		borderline south={2pt}{-2pt}{blue!30!black}
-	},
-	mylem/.style={mythm,
-		colframe=green!30!black,
-		colback=green!30!black!2!white,
-		colbacktitle=green!30!black,
-		borderline south={2pt}{-2pt}{green!30!black}
-	},
-	myexc/.style={mythm,
-		colframe=charcoal,
-		colback=charcoal!2!white,
-		colbacktitle=charcoal,
-		borderline south={2pt}{-2pt}{charcoal}
-	}
+	mythm/.style={softaccent=NoteMauve},
+	mydfn/.style={softaccent=NoteBlue},
+	mylem/.style={softaccent=NoteGreen},
+	myexc/.style={softaccent=NoteGray}
 }
+
 
 % 定理番号は aliascnt で共有し, 参照の種類は環境ごとに区別する.
 % カウンタのリセット元も zref-clever に伝える（節をまたぐ参照のため）.
@@ -296,7 +156,6 @@
 % --------------------------------------------------------------------------
 
 %simplebox環境の定義. \begin{simplesquarebox}{} \end{simplesquarebox}とすることで囲み枠の環境が使える
-\tcbuselibrary{xparse} %preamble
 \DeclareTColorBox{simplebox}{ o m O{.5} O{} }% 
 {empty, left=2mm, right=2mm, top=-1mm, attach boxed title to top left={xshift=1.2\zw},
 	boxed title style={empty,left=-2mm,right=-2mm}, colframe=black, coltitle=black, coltext=black, breakable,  
@@ -330,16 +189,6 @@
 %	テキスト
 %\end{ringnote} 
 %でリングノートの環境. 
-\usetikzlibrary{calc,%座標を使って図形を描くために必要
-	decorations.shapes}%スタンプを並べるために必要
-\usepackage{xparse}%オプション（省略可能引数）をもつコマンド作成
-\tcbuselibrary{listings,breakable,xparse,skins,hooks}
-	%listings…私の環境ではbreakableを使う際に必要
-	%breakable…ページまたぎ可能な枠を作成できる
-	%xparse…オプションをもつ枠を作成できる
-	%skins…TikZで枠のデザインを描き足せる
-	%hooks…多種多様な機能が含まれるため、とりあえず読み込んでおくと安全
-	%           たとえばunderlay unbrokenに必要
 %リング色の定義
 \definecolor{lightyellowiii}{RGB}{205,205,180}
 %spiralスタンプの定義
@@ -380,127 +229,55 @@
 }
 
 % --------------------------------------------------------------------------
+%		節見出しと目次
 % --------------------------------------------------------------------------
-%		Soft Accent デザイン（soft オプション）
-% --------------------------------------------------------------------------
 
-\ifmycolorsoft
-	% アクセントカラーは4色. 背景は同じ色を白で薄める.
-	\definecolor{NoteBlue}{HTML}{315D80}
-	\definecolor{NoteMauve}{HTML}{876078}
-	\definecolor{NoteGreen}{HTML}{3D7368}
-	\definecolor{NoteGray}{HTML}{596B82}
-	\definecolor{NoteLink}{HTML}{245B91}
-	\definecolor{NoteInk}{HTML}{243244}
-	\colorlet{NoteRule}{NoteGray!25!white}
-	\hypersetup{colorlinks=true,linkcolor=NoteLink,citecolor=NoteLink,urlcolor=NoteLink,linktoc=all}
+% 節見出しは枠を使わず, 番号と文字の大きさで階層を示す.
+\titleformat{\section}[block]{\Large\gtfamily\sffamily\bfseries\color{NoteInk}}{\textcolor{NoteLink}{\thesection}}{0.75em}{#1}
+\titleformat{name=\section,numberless}[block]{\Large\gtfamily\sffamily\bfseries\color{NoteInk}}{}{0pt}{#1}
+\titleformat{\subsection}[block]{\large\gtfamily\sffamily\bfseries\color{NoteInk}}{\textcolor{NoteLink}{\thesubsection}}{0.75em}{#1}
+\titleformat{name=\subsection,numberless}[block]{\large\gtfamily\sffamily\bfseries\color{NoteInk}}{}{0pt}{#1}
+\titlespacing*{\section}{0pt}{3mm}{2mm}
+\titlespacing*{\subsection}{0pt}{3mm}{1.5mm}
 
-	\tcbset{
-		softaccent/.style={
-			enhanced,breakable,sharp corners,frame hidden,boxrule=0pt,
-			boxsep=0pt,left=11pt,right=11pt,top=7pt,bottom=7pt,
-			toptitle=6pt,bottomtitle=3pt,
-			before skip=9pt,after skip=9pt,
-			fonttitle=\gtfamily\sffamily\bfseries\upshape,
-			coltext=NoteInk,after title={\vspace{1pt}},
-			before upper={\setlength{\parindent}{1\zw}},
-			before lower={\setlength{\parindent}{1\zw}},
-			colback=#1!8!white,colbacktitle=#1!8!white,coltitle=#1,
-			borderline west={2.3pt}{0pt}{#1},titlerule=0pt
-		},
-		mythm/.style={softaccent=NoteMauve},
-		mydfn/.style={softaccent=NoteBlue},
-		mylem/.style={softaccent=NoteGreen},
-		myexc/.style={softaccent=NoteGray}
-	}
-
-	% 節見出しは枠を使わず, 番号と文字の大きさで階層を示す.
-	\titleformat{\section}[block]{\Large\gtfamily\sffamily\bfseries\color{NoteInk}}{\textcolor{NoteLink}{\thesection}}{0.75em}{#1}
-	\titleformat{name=\section,numberless}[block]{\Large\gtfamily\sffamily\bfseries\color{NoteInk}}{}{0pt}{#1}
-	\titleformat{\subsection}[block]{\large\gtfamily\sffamily\bfseries\color{NoteInk}}{\textcolor{NoteLink}{\thesubsection}}{0.75em}{#1}
-	\titleformat{name=\subsection,numberless}[block]{\large\gtfamily\sffamily\bfseries\color{NoteInk}}{}{0pt}{#1}
-	\titlespacing*{\section}{0pt}{3mm}{2mm}
-	\titlespacing*{\subsection}{0pt}{3mm}{1.5mm}
-
-	% 目次: 定義と同じ青を使用. 実際の .toc を読み込み, リンクも保持する.
-	% 目次内だけに適用する設定（ltjsarticle / ltjsreport）.
-	\newcommand{\mycolorsofttocsetup}{%
-		\setlength{\parindent}{0pt}%
-		\setlength{\parskip}{0pt}%
-		\def\@pnumwidth{2.5em}%
-		\def\@tocrmarg{3em}%
-		\let\jsTocLine\hfill
-		% 目次の節番号のみ基調色で強調する.
-		\let\mycolororiginalnumberline\numberline
-		\def\numberline##1{\mycolororiginalnumberline{\textcolor{NoteLink}{##1}}}%
-		\def\l@section##1##2{%
-			\ifnum\c@tocdepth>0\relax
-				\par\addvspace{4pt}%
-				{\gtfamily\sffamily\bfseries\@dottedtocline{1}{0pt}{1.9em}{##1}{##2}}%
-			\fi
-		}%
-		\def\l@subsection##1##2{%
-			{\small\@dottedtocline{2}{1.9em}{2.8em}{##1}{##2}}%
-		}%
-		\def\l@subsubsection##1##2{%
-			{\small\@dottedtocline{3}{4.7em}{3.6em}{##1}{##2}}%
-		}%
-	}
-	% Header Band: 見出しのみ淡い青, 本文は白, 外周は既存の薄いグレー.
-	\renewtcolorbox{contentsbox}{%
-		enhanced,breakable,sharp corners,boxrule=0.65pt,
-		colframe=NoteRule,colback=white,colbacktitle=NoteBlue!8!white,
-		coltitle=NoteInk,coltext=NoteInk,titlerule=0pt,
-		boxsep=0pt,left=5mm,right=5mm,top=3mm,bottom=4mm,
-		toptitle=2.5mm,bottomtitle=2.5mm,
-		title={目次},fonttitle=\large\gtfamily\sffamily\bfseries,
-		before upper={\hypersetup{linkcolor=NoteInk}\mycolorsofttocsetup},
-		before skip=4mm,after skip=5mm
-	}
-\fi
+% 目次: 定義と同じ青を使用. 実際の .toc を読み込み, リンクも保持する.
+% 目次内だけに適用する設定（ltjsarticle / ltjsreport）.
+\newcommand{\mycolorsofttocsetup}{%
+	\setlength{\parindent}{0pt}%
+	\setlength{\parskip}{0pt}%
+	\def\@pnumwidth{2.5em}%
+	\def\@tocrmarg{3em}%
+	\let\jsTocLine\hfill
+	% 目次の節番号のみ基調色で強調する.
+	\let\mycolororiginalnumberline\numberline
+	\def\numberline##1{\mycolororiginalnumberline{\textcolor{NoteLink}{##1}}}%
+	\def\l@section##1##2{%
+		\ifnum\c@tocdepth>0\relax
+			\par\addvspace{4pt}%
+			{\gtfamily\sffamily\bfseries\@dottedtocline{1}{0pt}{1.9em}{##1}{##2}}%
+		\fi
+	}%
+	\def\l@subsection##1##2{%
+		{\small\@dottedtocline{2}{1.9em}{2.8em}{##1}{##2}}%
+	}%
+	\def\l@subsubsection##1##2{%
+		{\small\@dottedtocline{3}{4.7em}{3.6em}{##1}{##2}}%
+	}%
+}
+% Header Band: 見出しのみ淡い青, 本文は白, 外周は既存の薄いグレー.
+\newtcolorbox{contentsbox}{%
+	enhanced,breakable,sharp corners,boxrule=0.65pt,
+	colframe=NoteRule,colback=white,colbacktitle=NoteBlue!8!white,
+	coltitle=NoteInk,coltext=NoteInk,titlerule=0pt,
+	boxsep=0pt,left=5mm,right=5mm,top=3mm,bottom=4mm,
+	toptitle=2.5mm,bottomtitle=2.5mm,
+	title={目次},fonttitle=\large\gtfamily\sffamily\bfseries,
+	before upper={\hypersetup{linkcolor=NoteInk}\mycolorsofttocsetup},
+	before skip=4mm,after skip=5mm
+}
 
 % タイトルと目次の一体型組版は articletitle を指定した文書だけに適用する.
 \ifmycolorarticletitle
-\ifmycolorsoft\else
-	\hypersetup{colorlinks=true,linkcolor=orange,citecolor=cyan,urlcolor=violet}
-\fi
-% --------------------------------------------------------------------------
-%		タイトルのデザイン
-% --------------------------------------------------------------------------
-
-\def\thickhrulefill{\leavevmode \leaders \hrule height 1pt\hfill \kern \z@}
-\renewcommand{\maketitle}{\begin{titlepage}%
-		\let\footnotesize\small
-		\let\footnoterule\relax
-		\parindent \z@
-		\reset@font
-		\null\vfil
-		\begin{center}
-			\Huge \@title
-		\end{center}
-		\par
-		\hrule height 4pt
-		\par
-		\vskip 40\p@
-		\begin{flushright}
-			\LARGE \@author \par
-		\end{flushright}
-		\vskip 30\p@
-		%		\vfil\null
-		\begin{flushright}
-			{\large \@date}%
-		\end{flushright}
-		\vskip 30\p@		
-		%目次部分
-		\begin{contentsbox}
-			\@starttoc{toc}
-		\end{contentsbox}
-	\end{titlepage}%
-	\setcounter{footnote}{0}%
-}
-
-% soft オプションでは, 表紙を独立させずタイトルと目次を本文に続ける.
-\ifmycolorsoft
 	\renewcommand{\maketitle}{%
 		\thispagestyle{plain}%
 		\par\noindent{\Huge\rmfamily\mdseries\color{NoteInk}\@title\par}%
@@ -514,6 +291,4 @@
 			\@starttoc{toc}
 		\end{contentsbox}
 	}
-\fi
-
 \fi
