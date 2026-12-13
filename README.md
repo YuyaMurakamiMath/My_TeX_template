@@ -80,9 +80,9 @@
 
 ### カラフルな記事のデザイン
 
-新しいカラフルな記事テンプレートでは `\usepackage[soft]{mytheoremcolor}` を使用しています。淡い背景と左側のアクセントライン、青い目次とリンク、簡潔な節見出しを採用します。本文・数式のフォントや定理環境の構文は変わりません。
+新しいカラフルな記事テンプレートでは `\usepackage[soft,articletitle]{mytheoremcolor}` を使用しています。淡い背景と左側のアクセントライン、青い目次とリンク、簡潔な節見出しを採用します。本文・数式のフォントや定理環境の構文は変わりません。
 
-従来のデザインに戻すには `\usepackage{mytheoremcolor}` または `\usepackage[classic]{mytheoremcolor}` を指定してください。`soft` の配色はスタイルファイル末尾で一括して調整できます。
+`articletitle` オプションを指定すると、タイトルと目次のデザインもスタイルファイルから設定されます。指定しない場合、既存文書の `\maketitle` は変更されません。従来の記事テンプレートのデザインに戻すには `\usepackage[classic,articletitle]{mytheoremcolor}` を指定してください。定理環境のみなら `soft` または `classic`（既定値）を指定できます。配色・目次・タイトルの設定はスタイルファイルにまとめています。
 
 ### LuaLaTeXを使ってください
 
