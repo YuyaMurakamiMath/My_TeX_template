@@ -78,6 +78,12 @@
 相互参照には zref-clever、番号共有には aliascnt、参照した数式の番号付けには mathtools を使用します。検証用の TeX ファイルは [tests/color-theorem.tex](tests/color-theorem.tex) にあります。
 
 
+### カラフルな記事のデザイン
+
+新しいカラフルな記事テンプレートでは `\usepackage[soft]{mytheoremcolor}` を使用しています。淡い背景と左側のアクセントライン、青い目次とリンク、簡潔な節見出しを採用します。本文・数式のフォントや定理環境の構文は変わりません。
+
+従来のデザインに戻すには `\usepackage{mytheoremcolor}` または `\usepackage[classic]{mytheoremcolor}` を指定してください。`soft` の配色はスタイルファイル末尾で一括して調整できます。
+
 ### LuaLaTeXを使ってください
 
 ここの tex ファイルは全て **LuaLaTeX でのコンパイルを想定**しています。
