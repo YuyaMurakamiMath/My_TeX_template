@@ -73,6 +73,8 @@
 \zcref{thm:example}
 ~~~
 
+通常版とカラー版の両方で、動機には `mot`、議論の対象を固定する設定には `fix`、記法には `notn` を使えます。番号を付けない場合はそれぞれ `mot*`、`fix*`、`notn*` を使います。
+
 見出しとラベルは省略できます。旧形式の二つの必須引数を持つ定理環境および `\cref` は新形式に書き換えてください。旧形式で自動生成されていたラベルの接頭辞も明示的に記述します。カウンタの定義は `\newtcbtheorem` から `\newtheorem` に変更してください。
 
 相互参照には zref-clever、番号共有には aliascnt、参照した数式の番号付けには mathtools を使用します。検証用の TeX ファイルは [tests/color-theorem.tex](tests/color-theorem.tex) にあります。

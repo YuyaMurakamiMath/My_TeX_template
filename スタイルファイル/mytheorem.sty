@@ -124,8 +124,18 @@
 \newtheorem{clm}[theoremcounter]{主張}
 \newtheorem{assump}[theoremcounter]{仮定}
 \newtheorem{obs}[theoremcounter]{観察}
+% 設定・動機の中の箇条書きや数式は, それぞれの参照型を保つ.
+\RequirePackage{aliascnt}
+\newaliascnt{mot}{theoremcounter}
+\newtheorem{mot}[mot]{動機}
+\aliascntresetthe{mot}
+\newaliascnt{fix}{theoremcounter}
+\newtheorem{fix}[fix]{設定}
+\aliascntresetthe{fix}
 \newtheorem{notn}[theoremcounter]{記法}
 
+\newtheorem*{mot*}{動機}
+\newtheorem*{fix*}{設定}
 \newtheorem*{notn*}{記法}
 \newtheorem*{symb}{記号}
 \newtheorem*{obs*}{観察}
@@ -150,6 +160,8 @@
 \zcRefTypeSetup{clm}{ Name-sg=主張, name-sg=主張, Name-pl=主張, name-pl=主張 }
 \zcRefTypeSetup{assump}{Name-sg=仮定, name-sg=仮定, Name-pl=仮定, name-pl=仮定 }
 \zcRefTypeSetup{obs}{ Name-sg=観察, name-sg=観察, Name-pl=観察, name-pl=観察 }
+\zcRefTypeSetup{mot}{Name-sg=動機, name-sg=動機, Name-pl=動機, name-pl=動機 }
+\zcRefTypeSetup{fix}{Name-sg=設定, name-sg=設定, Name-pl=設定, name-pl=設定 }
 \zcRefTypeSetup{notn}{Name-sg=記法, name-sg=記法, Name-pl=記法, name-pl=記法 }
 \zcRefTypeSetup{exc}{ Name-sg=問題, name-sg=問題, Name-pl=問題, name-pl=問題 }
 \zcRefTypeSetup{adv}{
