@@ -42,8 +42,8 @@
 
 % 参照番号の設定
 \numberwithin{equation}{section} % 式番号を「(1.1)」のように出力
-\newtcbtheorem[number within = section]{theoremcounter}{}{}{} % 定理番号のオプションを選択. [number within = section]を[number within = chapter]にすれば章番号から始まり「定理 1.1.1」のようになる.
-\newtcbtheorem[]{exercisecounter}{}{}{} % 演習問題番号のオプションを選択. []を[number within = section], [number within = chapter]にすればそれぞれ節, 章番号から始まり「演習問題 1.1」「演習問題 1.1.1」のようになる. [theoremcounter]にすれば定理番号と共通の番号.
+\newtheorem{theoremcounter}{}[section] % 定理番号を節ごとに付ける. [chapter] に変更すれば章ごと.
+\newtheorem{exercisecounter}{} % 演習問題は通し番号. [section] や [chapter] を末尾に付ければ節ごと・章ごと.
 
 % 自作スタイルファイル読み込み
 \usepackage{mytheoremcolor} % カラフルな定理環境. 「C:\w32tex\share\texmf-local\tex\(好きなファイル名)」に置いたmytheoremcolor.styを読み込む
@@ -110,25 +110,26 @@
 
 % --------------------------------------------------------------------------
 
-カラフルな定理環境をはthm環境を使って
+カラフルな定理環境はthm環境を使って
 
-\begin{thm}{見出し}{label_name}
+\begin{thm}[見出し] \label{thm:label_name}
 	定理の内容
 \end{thm}
 
-として\cref{thm:label_name}で引用する.
+として\zcref{thm:label_name}で引用する.
+見出しとラベルは必要な場合だけ書く.
 定理番号の形式を変更したいときはプリアンブルから設定する.
-他にもprop環境で命題, cor環境で系, conj環境で予想, que環境で疑問, dfn環境で定義, nota環境で記号, lem環境で補題, rem環境で注意, clm環境で主張, ex環境で例, obs環境で観察, exc環境で演習問題を出力できる.
+他にもprop環境で命題, cor環境で系, conj環境で予想, que環境で疑問, dfn環境で定義, notn環境で記法, symb環境で番号なしの記号, lem環境で補題, rem環境で注意, clm環境で主張, ex環境で例, obs環境で観察, exc環境で演習問題を出力できる.
 
-\begin{dfn}{}{1}
+\begin{dfn} \label{dfn:example}
 	
 \end{dfn}
 
-\begin{lem}{}{1}
+\begin{lem} \label{lem:example}
 	
 \end{lem}
 
-\begin{exc}{}{}
+\begin{exc}
 	演習問題だけはデフォルトで番号付けが定理番号とは別の通し番号になっている.
 	変更したいときはプリアンブルから設定する.
 \end{exc}

@@ -1,0 +1,36 @@
+% リポジトリのルートから次のように3回コンパイルする（bash）:
+% TEXINPUTS="./スタイルファイル//:" lualatex -halt-on-error -interaction=nonstopmode tests/color-theorem.tex
+\documentclass[11pt,a4paper,oneside,lualatex]{ltjsarticle}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage[luatex,pdfencoding=auto,hypertexnames=false]{hyperref}
+\usepackage[most]{tcolorbox}
+\usetikzlibrary{calc}
+\usepackage[explicit]{titlesec}
+\usepackage{enumitem}
+\renewcommand{\theenumi}{(\roman{enumi})}
+\numberwithin{equation}{section}
+\newtheorem{theoremcounter}{}[section]
+\newtheorem{exercisecounter}{}
+\usepackage{mytheoremcolor}
+\begin{document}
+\section{テスト}\label{sec:test}
+\begin{thm}[非常に長い見出しのテスト. 長い見出しのテスト. 長い見出しのテスト. 長い見出しのテスト. 長い見出しのテスト. 長い見出しのテスト.]\label{thm:a}
+\begin{enumerate}\item\label{item:a} Test\end{enumerate}
+\begin{align}a&=b\label{eq:a}\\c&=d\end{align}
+\end{thm}
+\begin{dfn}\label{dfn:a} Test\end{dfn}
+\begin{symb} Test\end{symb}
+\begin{notn*} Test\end{notn*}
+\begin{lem}\label{lem:a} Test\end{lem}
+\begin{exc}\label{exc:a} Test\end{exc}
+\begin{marker}Test\end{marker}
+\begin{ringnote}Test\end{ringnote}
+\begin{ringnote}[見出し][white][colframe=red]Test\end{ringnote}
+% 期待値: 定理1.1, 定義1.2, 補題1.3, 演習問題1, (i), (1.1), 1節
+% a=b にだけ番号が付き, c=d には番号が付かない.
+\zcref{thm:a}, \zcref{dfn:a}, \zcref{lem:a}, \zcref{exc:a}, \zcref{item:a}, \zcref{eq:a}, \zcref{sec:test}.
+\section{第二節}
+\begin{thm}\label{thm:b} Test\end{thm}
+% 期待値: 定理1.1, 2.1
+\zcref{thm:b,thm:a}.
+\end{document}
