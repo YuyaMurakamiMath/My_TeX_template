@@ -55,6 +55,29 @@
 なお、自作 sty ファイルで読み込んでいる一部のパッケージ（bbm, bbold, listings, plistings）は、 TeX をインストールする際にデフォルトでインストールされていない可能性があるので、 その場合は別途インストールするか、これらパッケージを使わないようにコメントアウトしてください。
 これらのパッケージの sty ファイルの置き場所も「C:\w32tex\share\texmf-local\tex\(好きなファイル名)」です。
 
+
+### カラフルな定理環境の新しい書き方
+
+`mytheoremcolor.sty` では通常の定理環境と同じ構文を使います。
+
+~~~latex
+\newtheorem{theoremcounter}{}[section]
+\newtheorem{exercisecounter}{}
+\usepackage{mytheoremcolor}
+~~~
+
+~~~latex
+\begin{thm}[定理の見出し] \label{thm:example}
+	定理の内容
+\end{thm}
+\zcref{thm:example}
+~~~
+
+見出しとラベルは省略できます。旧形式の二つの必須引数を持つ定理環境および `\cref` は新形式に書き換えてください。旧形式で自動生成されていたラベルの接頭辞も明示的に記述します。カウンタの定義は `\newtcbtheorem` から `\newtheorem` に変更してください。
+
+相互参照には zref-clever、番号共有には aliascnt、参照した数式の番号付けには mathtools を使用します。検証用の TeX ファイルは [tests/color-theorem.tex](tests/color-theorem.tex) にあります。
+
+
 ### LuaLaTeXを使ってください
 
 ここの tex ファイルは全て **LuaLaTeX でのコンパイルを想定**しています。
