@@ -232,8 +232,27 @@
 %		節見出しと目次
 % --------------------------------------------------------------------------
 
-% 節見出しは枠を使わず, 番号と文字の大きさで階層を示す.
-\titleformat{\section}[block]{\Large\gtfamily\sffamily\bfseries\color{NoteInk}}{\textcolor{NoteLink}{\thesection}}{0.75em}{#1}
+% 番号付きの節だけを囲む. 長い節名では番号欄も同じ高さに伸ばす.
+\newsavebox{\mycolorsectiontext}
+\newlength{\mycolorsectionwidth}
+\newdimen\mycolorsectionextra
+\newcommand{\mycolorsectionpanel}[1]{%
+	\begingroup
+	\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{.65pt}%
+	\settowidth{\mycolorsectionwidth}{\thesection\hspace{.6em}}%
+	\ifdim\mycolorsectionwidth<2.2em\setlength{\mycolorsectionwidth}{2.2em}\fi
+	\sbox{\mycolorsectiontext}{%
+		\parbox[c]{\dimexpr\linewidth-\mycolorsectionwidth-1.44em-2\fboxrule\relax}{%
+			\raggedright\strut #1\strut}}%
+	\mycolorsectionextra=\dimexpr\ht\mycolorsectiontext+\dp\mycolorsectiontext-\baselineskip\relax
+	\ifdim\mycolorsectionextra<0pt \mycolorsectionextra=0pt\fi
+	\fcolorbox{NoteRule}{white}{%
+		\colorbox{NoteBlue!10!white}{\makebox[\mycolorsectionwidth]{%
+			\rule[\dimexpr-.58em-.5\mycolorsectionextra\relax]{0pt}{\dimexpr1.92em+\mycolorsectionextra\relax}%
+			\textcolor{NoteLink}{\thesection}}}%
+		\hspace{.72em}\usebox{\mycolorsectiontext}\hspace{.72em}}%
+	\endgroup}
+\titleformat{\section}[block]{\Large\gtfamily\sffamily\bfseries\color{NoteInk}}{}{0pt}{\mycolorsectionpanel{#1}}
 \titleformat{name=\section,numberless}[block]{\Large\gtfamily\sffamily\bfseries\color{NoteInk}}{}{0pt}{#1}
 \titleformat{\subsection}[block]{\large\gtfamily\sffamily\bfseries\color{NoteInk}}{\textcolor{NoteLink}{\thesubsection}}{0.75em}{#1}
 \titleformat{name=\subsection,numberless}[block]{\large\gtfamily\sffamily\bfseries\color{NoteInk}}{}{0pt}{#1}
